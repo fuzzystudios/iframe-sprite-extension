@@ -11,12 +11,13 @@
   "previewIconUrl": "https://asset-resources.gdevelop.io/public-resources/Icons/818c216f5388e215522b9318ff6110e0a3ad036e3812ff151712d6630fdbe88a_iframe-array.svg",
   "shortDescription": "Creates an iFrame at the exact position of a given sprite object. The iFrame uses the bounding box of the object to be positioned and sized.",
   "version": "0.0.1",
-  "description": "Allows the creation of iFrames that are positioned through a sprite.",
+  "description": "Allows the creation of iFrames that are positioned through a linked sprite.",
   "tags": [
     "Advanced",
     "web",
     "iframe",
-    "embed"
+    "embed",
+    "User interface"
   ],
   "searchPhrases": [
     "iframe",
@@ -164,7 +165,7 @@
       "objectGroups": []
     },
     {
-      "description": "Set a new link for the given iframe",
+      "description": "refresh iFrame with specific id",
       "fullName": "change iframe link",
       "functionType": "Action",
       "name": "refreshIframe",
@@ -402,7 +403,7 @@
           "objectGroups": []
         },
         {
-          "description": "refresh iframe sprite",
+          "description": "refresh iFrame sprite",
           "fullName": "refresh object iframe",
           "functionType": "Action",
           "name": "refresh_iframe",
@@ -440,6 +441,59 @@
             }
           ],
           "objectGroups": []
+        },
+        {
+          "fullName": "",
+          "functionType": "Action",
+          "name": "onDeActivate",
+          "sentence": "",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "var uid = eventsFunctionContext.getObjects(\"Object\")[0].getBehavior(\"iframeObject\")._getuid()\r",
+                "document.getElementById(\"id\"+uid).remove()"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Show"
+                  },
+                  "parameters": [
+                    "Object",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": []
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Object",
+              "name": "Object",
+              "supplementaryInformation": "Sprite",
+              "type": "object"
+            },
+            {
+              "description": "Behavior",
+              "name": "Behavior",
+              "supplementaryInformation": "iframe_on_object::iframeObject",
+              "type": "behavior"
+            }
+          ],
+          "objectGroups": []
         }
       ],
       "eventsFunctionsFolderStructure": {
@@ -447,6 +501,9 @@
         "children": [
           {
             "functionName": "onCreated"
+          },
+          {
+            "functionName": "onDeActivate"
           },
           {
             "functionName": "doStepPreEvents"
