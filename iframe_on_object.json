@@ -1,0 +1,504 @@
+{
+  "author": "",
+  "category": "User interface",
+  "dimension": "2D",
+  "extensionNamespace": "",
+  "fullName": "Iframe sprite",
+  "gdevelopVersion": "",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0ibWRpLWlmcmFtZS1hcnJheSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGQ9Ik0yMSAySDNDMS45IDIgMSAyLjkgMSA0VjIwQzEgMjEuMSAxLjkgMjIgMyAyMkgyMUMyMi4xIDIyIDIzIDIxLjEgMjMgMjBWNEMyMyAyLjkgMjIuMSAyIDIxIDJNMTAgMTFIOFYxOEgxMFYyMEg2VjlIMTBWMTFNMTggMjBIMTRWMThIMTZWMTFIMTRWOUgxOFYyME0yMSA3SDNWNEgyMVY3WiIgLz48L3N2Zz4=",
+  "name": "iframe_on_object",
+  "previewIconUrl": "https://asset-resources.gdevelop.io/public-resources/Icons/818c216f5388e215522b9318ff6110e0a3ad036e3812ff151712d6630fdbe88a_iframe-array.svg",
+  "shortDescription": "Creates an iFrame at the exact position of a given sprite object. The iFrame uses the bounding box of the object to be positioned and sized.",
+  "version": "0.0.1",
+  "description": "Allows the creation of iFrames that are positioned through a sprite.",
+  "tags": [
+    "Advanced",
+    "web",
+    "iframe",
+    "embed"
+  ],
+  "searchPhrases": [
+    "iframe",
+    "embed",
+    "web page",
+    "url"
+  ],
+  "authorIds": [
+    "m4hBMBTUilft4s1V4FQQPakVDGx1"
+  ],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "description": "Creates an iframe on a sprite object and follows said object.\nDeletes the iframe if the sprite object does not exist on the scene.",
+      "fullName": "create iframe on sprite",
+      "functionType": "Action",
+      "name": "createIframeLinkedToSprite",
+      "private": true,
+      "sentence": "Create an iframe on sprite _PARAM2_ using link _PARAM1_ and id _PARAM3_. Extra CSS: _PARAM4_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "if (eventsFunctionContext.getObjects(\"object\")[0]) {",
+            "    const { x, y, width, height } = runtimeScene.getGame().getRenderer().getCanvas().getBoundingClientRect()",
+            "    var bounds = eventsFunctionContext.getObjects(\"object\")[0].getRendererObject().getBounds()",
+            "    var globalPos = eventsFunctionContext.getObjects(\"object\")[0].getRendererObject().getGlobalPosition()",
+            "    const resolutionX = runtimeScene.getGame()._gameResolutionWidth",
+            "    const resolutionY = runtimeScene.getGame()._gameResolutionHeight",
+            "    var scaleX = width/resolutionX",
+            "    var scaleY = height/resolutionY",
+            "    //create iframe",
+            "    if (!document.getElementById(eventsFunctionContext.getArgument(\"id\"))) {",
+            "        var iframe = document.createElement(\"iframe\");",
+            "        iframe.id = eventsFunctionContext.getArgument(\"id\")",
+            "        document.body.appendChild(iframe);",
+            "        iframe.src = eventsFunctionContext.getArgument(\"WebsiteURL\");",
+            "        iframe.style.overflow = \"hidden\"",
+            "        iframe.style.borderStyle = \"none\"",
+            "        iframe.style.cssText += eventsFunctionContext.getArgument(\"ExtraCSS\");",
+            "    }",
+            "    //if already created, reference",
+            "    else {",
+            "        var iframe = document.getElementById(eventsFunctionContext.getArgument(\"id\"))",
+            "    }",
+            "    //iframe properties",
+            "    ",
+            "    iframe.style.top = (y+bounds.y*scaleY) + \"px\";",
+            "    iframe.style.left = (x+bounds.x*scaleX)+ \"px\";",
+            "    iframe.style.position = \"absolute\";",
+            "    iframe.setAttribute(\"width\",bounds.width*scaleX );",
+            "    iframe.setAttribute(\"height\",bounds.height*scaleY );",
+            "",
+            "    const rect = iframe.getBoundingClientRect()",
+            "    iframe.style.mask = `linear-gradient(#fff, #fff) ${x-rect.left}px ${y-rect.top}px / ${width}px ${height}px no-repeat`",
+            "    ",
+            "}",
+            "else if(document.getElementById(eventsFunctionContext.getArgument(\"id\"))){",
+            "    document.getElementById(eventsFunctionContext.getArgument(\"id\")).remove()",
+            "}",
+            "",
+            ""
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "description": "Link for the iframe",
+          "name": "WebsiteURL",
+          "type": "string"
+        },
+        {
+          "description": "Object that the iframe will follow",
+          "name": "object",
+          "supplementaryInformation": "Sprite",
+          "type": "objectList"
+        },
+        {
+          "description": "iframe ID",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Extra CSS",
+          "name": "extraCSS",
+          "type": "string"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Set a new link for the given iframe",
+      "fullName": "change iframe link",
+      "functionType": "Action",
+      "name": "changeIframeLink",
+      "private": true,
+      "sentence": "set link of iframe with id _PARAM1_ to _PARAM2_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "var id = eventsFunctionContext.getArgument(\"id\")\r",
+            "var link = eventsFunctionContext.getArgument(\"link\")\r",
+            "if(document.getElementById(id)){\r",
+            "    const iframe = document.getElementById(id)\r",
+            "    iframe.src = link\r",
+            "    iframe.contentWindow.location.reload()\r",
+            "}\r",
+            "else{\r",
+            "    return\r",
+            "}"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "description": "",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "",
+          "name": "link",
+          "type": "string"
+        }
+      ],
+      "objectGroups": []
+    },
+    {
+      "description": "Set a new link for the given iframe",
+      "fullName": "change iframe link",
+      "functionType": "Action",
+      "name": "refreshIframe",
+      "private": true,
+      "sentence": "Refresh iFrame with id _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "var id = eventsFunctionContext.getArgument(\"id\")\r",
+            "if(document.getElementById(id)){\r",
+            "    const iframe = document.getElementById(id)\r",
+            "    iframe.contentWindow.location.reload()\r",
+            "}\r",
+            "else{\r",
+            "    return\r",
+            "}"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "description": "",
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "objectGroups": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": [
+      {
+        "functionName": "createIframeLinkedToSprite"
+      },
+      {
+        "functionName": "changeIframeLink"
+      },
+      {
+        "functionName": "refreshIframe"
+      }
+    ]
+  },
+  "eventsBasedBehaviors": [
+    {
+      "description": "",
+      "fullName": "",
+      "helpPath": "",
+      "iconUrl": "",
+      "name": "iframeObject",
+      "objectType": "Sprite",
+      "previewIconUrl": "",
+      "eventsFunctions": [
+        {
+          "fullName": "",
+          "functionType": "Action",
+          "name": "onCreated",
+          "sentence": "",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": []
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "eventsFunctionContext.getObjects(\"Object\")[0].getBehavior(\"iframeObject\")._setuid(eventsFunctionContext.getObjects(\"Object\")[0].getUniqueId())\r",
+                "\r",
+                ""
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Object",
+              "name": "Object",
+              "supplementaryInformation": "Sprite",
+              "type": "object"
+            },
+            {
+              "description": "Behavior",
+              "name": "Behavior",
+              "supplementaryInformation": "iframe_on_object::iframeObject",
+              "type": "behavior"
+            }
+          ],
+          "objectGroups": []
+        },
+        {
+          "fullName": "",
+          "functionType": "Action",
+          "name": "doStepPreEvents",
+          "sentence": "",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "iframe_on_object::createIframeLinkedToSprite"
+                  },
+                  "parameters": [
+                    "",
+                    "link",
+                    "Object",
+                    "\"id\"+uid",
+                    "css",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Hide"
+                  },
+                  "parameters": [
+                    "Object"
+                  ]
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Object",
+              "name": "Object",
+              "supplementaryInformation": "Sprite",
+              "type": "object"
+            },
+            {
+              "description": "Behavior",
+              "name": "Behavior",
+              "supplementaryInformation": "iframe_on_object::iframeObject",
+              "type": "behavior"
+            }
+          ],
+          "objectGroups": []
+        },
+        {
+          "fullName": "",
+          "functionType": "Action",
+          "name": "onDestroy",
+          "sentence": "",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": []
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "var uid = eventsFunctionContext.getObjects(\"Object\")[0].getBehavior(\"iframeObject\")._getuid()\r",
+                "document.getElementById(\"id\"+uid).remove()"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Object",
+              "name": "Object",
+              "supplementaryInformation": "Sprite",
+              "type": "object"
+            },
+            {
+              "description": "Behavior",
+              "name": "Behavior",
+              "supplementaryInformation": "iframe_on_object::iframeObject",
+              "type": "behavior"
+            }
+          ],
+          "objectGroups": []
+        },
+        {
+          "description": "Change the iframe of the sprite to the chosen link. Only use once, unless you want to continually refresh the iframe.",
+          "fullName": "Change the iFrame's link",
+          "functionType": "Action",
+          "name": "change_iframe_link",
+          "sentence": "Change _PARAM0_ iframe link to _PARAM2_.",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "iframe_on_object::changeIframeLink"
+                  },
+                  "parameters": [
+                    "",
+                    "\"id\"+uid",
+                    "newLink",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Object",
+              "name": "Object",
+              "supplementaryInformation": "Sprite",
+              "type": "object"
+            },
+            {
+              "description": "Behavior",
+              "name": "Behavior",
+              "supplementaryInformation": "iframe_on_object::iframeObject",
+              "type": "behavior"
+            },
+            {
+              "description": "link",
+              "name": "newLink",
+              "type": "string"
+            }
+          ],
+          "objectGroups": []
+        },
+        {
+          "description": "refresh iframe sprite",
+          "fullName": "refresh object iframe",
+          "functionType": "Action",
+          "name": "refresh_iframe",
+          "sentence": "refresh _PARAM0_ ",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "iframe_on_object::refreshIframe"
+                  },
+                  "parameters": [
+                    "",
+                    "\"id\"+uid",
+                    "newLink"
+                  ]
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Object",
+              "name": "Object",
+              "supplementaryInformation": "Sprite",
+              "type": "object"
+            },
+            {
+              "description": "Behavior",
+              "name": "Behavior",
+              "supplementaryInformation": "iframe_on_object::iframeObject",
+              "type": "behavior"
+            }
+          ],
+          "objectGroups": []
+        }
+      ],
+      "eventsFunctionsFolderStructure": {
+        "folderName": "__ROOT",
+        "children": [
+          {
+            "functionName": "onCreated"
+          },
+          {
+            "functionName": "doStepPreEvents"
+          },
+          {
+            "functionName": "onDestroy"
+          },
+          {
+            "functionName": "change_iframe_link"
+          },
+          {
+            "functionName": "refresh_iframe"
+          }
+        ]
+      },
+      "propertyDescriptors": [
+        {
+          "value": "test",
+          "type": "String",
+          "label": "",
+          "hidden": true,
+          "name": "uid"
+        },
+        {
+          "value": "https://example.com/",
+          "type": "String",
+          "label": "The link that the iframe uses",
+          "name": "link"
+        },
+        {
+          "value": "",
+          "type": "String",
+          "label": "CSS properties (optional)",
+          "description": "e.g: `\"border: 10px #f00 solid;\"`",
+          "name": "css"
+        }
+      ],
+      "propertiesFolderStructure": {
+        "folderName": "__ROOT",
+        "children": [
+          {
+            "propertyName": "uid"
+          },
+          {
+            "propertyName": "link"
+          },
+          {
+            "propertyName": "css"
+          }
+        ]
+      }
+    }
+  ],
+  "eventsBasedObjects": []
+}
